@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Hackathon 2026</title></head>
+<body>
+  <h1>It works</h1>
+  <button onclick="ping()">Ping backend</button>
+  <pre id="out"></pre>
+  <script>
+    async function ping() {
+      const out = document.getElementById('out');
+      try {
+        const res = await fetch('http://localhost:8000/health');
+        out.textContent = await res.text();
+      } catch (e) {
+        out.textContent = 'Backend not reachable: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
